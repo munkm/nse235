@@ -1,0 +1,319 @@
+\documentclass[11pt, letterpaper]{article}
+%\usepackage{geometry}
+
+\usepackage[letterpaper,inner=1in,outer=1in,top=1in,bottom=1in]{geometry}
+\pagestyle{empty}
+\usepackage{graphicx}
+\usepackage{fancyhdr, lastpage, bbding, pmboxdraw}
+\usepackage{enumitem}
+\setlist[enumerate]{itemsep=0mm}
+\setlist[itemize]{itemsep=0mm}
+\usepackage[usenames,dvipsnames]{color}
+\definecolor{darkblue}{rgb}{0,0,.6}
+\definecolor{darkred}{rgb}{.7,0,0}
+\definecolor{darkgreen}{rgb}{0,.6,0}
+\definecolor{red}{rgb}{.98,0,0}
+\usepackage[colorlinks,pagebackref,pdfusetitle,urlcolor=darkblue,citecolor=darkblue,linkcolor=black,bookmarksnumbered,plainpages=false]{hyperref}
+\usepackage{hyphenat}
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+
+\newenvironment{tightcenter}{%
+  \setlength\topsep{0pt}
+  \setlength\parskip{0pt}
+  \begin{center}
+}{%
+  \end{center}
+}
+
+\pagestyle{fancyplain}
+\fancyhf{}
+\lhead{ \fancyplain{}{NSE 235 - Nuclear and Radiation Physics II} }
+%\chead{ \fancyplain{}{} }
+\rhead{ \fancyplain{}{Winter 2026} }
+%\rfoot{\fancyplain{}{page \thepage\ of \pageref{LastPage}}}
+\fancyfoot[RO, LE] {page \thepage\ of \pageref{LastPage} }
+\thispagestyle{plain}
+
+%%%%%%%%%%%% LISTING %%%
+\usepackage{listings}
+\usepackage{caption}
+\DeclareCaptionFont{white}{\color{white}}
+\DeclareCaptionFormat{listing}{\colorbox{gray}{\parbox{\textwidth}{#1#2#3}}}
+\captionsetup[lstlisting]{format=listing,labelfont=white,textfont=white}
+\usepackage{verbatim} % used to display code
+\usepackage{fancyvrb}
+\usepackage{acronym}
+\usepackage{amsthm}
+\VerbatimFootnotes % Required, otherwise verbatim does not work in footnotes!
+
+
+
+\definecolor{OliveGreen}{cmyk}{0.64,0,0.95,0.40}
+\definecolor{CadetBlue}{cmyk}{0.62,0.57,0.23,0}
+\definecolor{lightlightgray}{gray}{0.93}
+
+
+
+\lstset{
+%language=bash,                          % Code langugage
+basicstyle=\ttfamily,                   % Code font, Examples: \footnotesize, \ttfamily
+keywordstyle=\color{OliveGreen},        % Keywords font ('*' = uppercase)
+commentstyle=\color{gray},              % Comments font
+numbers=left,                           % Line nums position
+numberstyle=\tiny,                      % Line-numbers fonts
+stepnumber=1,                           % Step between two line-numbers
+numbersep=5pt,                          % How far are line-numbers from code
+backgroundcolor=\color{lightlightgray}, % Choose background color
+frame=none,                             % A frame around the code
+tabsize=2,                              % Default tab size
+captionpos=t,                           % Caption-position = bottom
+breaklines=true,                        % Automatic line breaking?
+breakatwhitespace=false,                % Automatic breaks only at whitespace?
+showspaces=false,                       % Dont make spaces visible
+showtabs=false,                         % Dont make tabls visible
+columns=flexible,                       % Column format
+morekeywords={__global__, __device__},  % CUDA specific keywords
+}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+\begin{tightcenter}
+{\Large \textsc{NSE 235 - Nuclear and Radiation Physics II}}
+\end{tightcenter}
+\begin{tightcenter}
+Winter 2026
+\end{tightcenter}
+%\date{September 26, 2014}
+
+\renewcommand{\baselinestretch}{1.1}
+
+\begin{center}
+\rule{6in}{0.4pt}
+\begin{minipage}[t]{.9\textwidth}
+\begin{tabular}{lllll}
+\textbf{Instructor:} & Dr. Madicken Munk & \hspace*{1cm} & \textbf{Email:} &  
+        \href{mailto:madicken.munk@oregonstate.edu}{madicken.munk@oregonstate.edu} \\
+\textbf{TA:} & Lauren Ellett & & \textbf{Email:} &  
+        \href{mailto:ellettla@oregonstate.edu}{ellettla@oregonstate.edu} \\
+%% \textbf{ULA:} & Robert Riley & & \textbf{Email:} &  \href{mailto:rileyro@oregonstate.edu}{rileyro@oregonstate.edu} \\
+\textbf{Time:} & TR 14:00 -- 15:20 & & \textbf{Place:} & Kidder Hall 364
+\end{tabular}
+\end{minipage}
+\rule{6in}{0.4pt}
+\end{center}
+\setlength{\unitlength}{1in}
+
+\begin{itemize}[label={},itemindent=-11.3em,leftmargin=11.3em]
+\item \textbf{Catalog description:} \nohyphens{Radioactivity; radioactive decay modes; decay kinetics, interaction of neutrons with matter; nuclear reactions; fission and fusion basics; cross sections.}
+\end{itemize}
+
+\begin{tightcenter}
+\begin{tabular}{llllll}
+\textbf{Prerequisites:} & NSE 234; MTH 252 & & & \textbf{Required or Elective:} & Required \\
+\textbf{No. of Credits:} & Three (3) & & & \textbf{Terms Offered:} & Winter 
+\end{tabular}
+\end{tightcenter}
+
+%\renewcommand{\arraystretch}{2}
+
+\begin{tightcenter}
+\begin{tabular}{ll}
+\textbf{Prof. Office Hours:} & Thu. 3:30 -- 5:00, Mfd 211 \&~via Zoom; or by Appointment\\
+\textbf{TA Office Hours:}    & Tue. 11:00 -- 12:00, RC Library; or\\
+                             & Tue. 17:00 -- 18:00 via Zoom; or by Appointment\\
+%% \textbf{ULA Office Hours:}   & Thu. 11:00 -- 13:00, RC Library; or by Appointment\\
+\end{tabular}
+\end{tightcenter}
+
+\vskip.05in
+
+\noindent\textbf{\underline{Textbook/References:}} \\%\footnotemark
+\noindent\textit{Required:}
+\begin{itemize}[noitemsep,topsep=0pt]
+\item Shultis, J.K., and Faw, R.E. \href{https://www.google.com/books/edition/Fundamentals_of_Nuclear_Science_and_Engi/Kw0DDQEACAAJ?hl=en}{\emph{Fundamentals of Nuclear Science and Engineering}}, CRC Press, 2016, 3rd Ed.
+\item \href{https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html}{\emph{Chart of the Nuclides}}, KAPL, 2010, 17th Ed.
+\end{itemize} 
+\vskip.05in
+\textit{References:}
+\begin{itemize}[noitemsep,topsep=0pt]
+\item Krane, K. \emph{Modern Physics}, Wiley, 2019, 4th Ed.
+\item Lapp, R.E., and Andrews, H.L. \emph{Nuclear Radiation Physics}, Prentice-Hall, 1963, 3rd Ed.
+\item Turner, J.E. \emph{Atoms, Radiation, and Radiation Protection}, Wiley, 2007, 3rd Ed.
+\item Krane, K. \emph{Introductory Nuclear Physics}, Wiley, 1987, 3rd Ed.
+\item Hala, J., and Navratil, J.D. \emph{Radioactivity, Ionizing Radiation and Nuclear Energy}, Konvoj, 2003, 1st Ed.
+\end{itemize} 
+
+\vskip.1in
+
+\noindent\textbf{\underline{Student Outcomes:}} \\
+At the end of this course, the student should have a working knowledge of each subject listed on the course outline. To facilitate this, the student will be asked to demonstrate their ability to: \begin{enumerate}[topsep=-1mm,itemsep=-1mm]
+\item Derive general equations associated with radioactive decay;
+\item State and illustrate various nuclear decay processes including:  alpha, beta, positron, isomeric transition, electron capture, and internal conversion;
+\item Define various neutron interaction processes including:  elastic scatter, inelastic scatter, capture, moderation and activation;
+\item Illustrate fission and calculate energy released from fission reactions; and
+\item Define and illustrate fusion reactions.
+\end{enumerate}
+
+
+
+% \footnotetext{Downloadable ebook versions are available on AeLP.}
+\vskip.15in
+
+\noindent\textbf{\underline{Homework:}}\\
+Six homework sets will be posted on Canvas. The first set is due Thursday of 
+Week 2 (by 11:59 pm via online submission; late homework is penalized 33\% per day), with subsequent sets due as indicated on the Schedule (posted on Canvas). Your course grade will certainly reflect your ability to do the types of problems that are posted. If, while working the problems, you have specific questions, please make arrangements to meet with me or the TA during office hours, or make an appointment. If you simply copy answers from someone else, or from elsewhere, you’re compromising your academic integrity and only hurting yourself.
+
+\vskip.15in
+%\newpage
+\noindent\textbf{\underline{Grading:}}\\
+We will have three exams during the term, two midterms and one final.  The two 
+midterm exams will count for 15\% each of your total grade and the final exam 
+will count for 30\%.  The homework sets will be 20\% of your grade and quizzes 
+will be 20\% of your grade.
+\begin{center}
+\begin{tabular}{lll|llll|lll}
+93\% -- 100\% & A & & & 90\% -- 93\% & A- & & & 87\% -- 90\% & B+ \\
+83\% -- 87\%  & B & & & 80\% -- 83\% & B- & & & 77\% -- 80\% & C+ \\
+73\% -- 77\%  & C & & & 70\% -- 73\% & C- & & & 67\% -- 70\% & D+ \\
+63\% -- 67\%  & D & & & 60\% -- 63\% & D- & & & Below 60\% & F \\
+\end{tabular}
+\end{center}
+
+\vskip.15in
+\paragraph{Class Policies:}
+
+\begin{itemize}
+\item[] \textbf{Integrity:} This is an institution of higher
+learning. You are expected to uphold the principles of academic 
+integrity at our institution and to be honest and ethical with your academic work. 
+Academic dishonesty such as plagiarism, cheating, assisting, tampering, and falsification will not be 
+tolerated. 
+For reference, please note the \href{https://studentlife.oregonstate.edu/studentconduct/academic-misconduct-students}{Student Guide for Academic Misconduct} 
+on OSU's Dean of Students page. 
+
+\item[] \textbf{Attendance:} Regular attendance and full participation in class sessions is expected. 
+
+\item[] \textbf{Electronics:} Active participation is essential and expected. 
+  You are encouraged to follow along with course content with 
+  your personal laptops during class. Use of cell phones and computers for 
+  engagement with material not relevant to the class is not permitted. 
+
+\item[] \textbf{Collaboration:} Collaboratively reviewing course materials and
+  working fellow students can be enriching.  
+  This is recommended.  
+  However, unless otherwise instructed, homework assignments, quizzes, and the final project are
+  to be completed independently and 
+  the result of one's own independent work. Dr. Munk recommends working through
+  the homework problems independently and then checking work with peers. Explaining your
+  process is a good exercise to retain course material.
+
+\item[] \textbf{Late Work:} Late homework will be accepted with a 33\% penalty 
+        per day. Quizzes will be held in class. If you are late to class, you 
+                will have less time to complete your quiz. 
+                However, we will drop your lowest scoring quiz from your grade. 
+This shall accomodate unforseen circumstances that may contribute to a missed assignment.
+
+\item[] \textbf{Make-up Work:} There will be no negotiation about late work
+        except in the case of absence documented by an 
+\href{https://studentlife.oregonstate.edu/emergency-notifications}{emergency notification} from the Dean of Students.
+        Dean of Students. Please note that such a letter is appropriate for many
+        types of conflicts. 
+
+\item[] \textbf{Grade Disputes:} It is important that you understand and agree
+        with the grade you receive on your homework. If you would like
+        to dispute your score, you must send an explanation by email to Dr.
+        Munk within one week of recieving the grade.
+        \textbf{Do not expect us to regrade anything while in conversation with
+        you} as that would not be fair to the other students in the class, whose
+        homeworks were graded without them present.  If you request a regrade,
+        be aware that the it is possible that your score will go down.
+        Regrade requests should be based on an error on our part (e.g., adding
+        up the points incorrectly) or what you suspect is a misunderstanding of
+        your work (e.g., arriving at the correct answer using an unexpected
+        technique). Regrade requests that argue with the rubric (e.g., ``this is
+        wrong, but you took too many points off'') will be returned without
+        consideration.
+        \textbf{Your work should stand alone.} If an assignment is disorganized or
+        ambiguous, and requires an extensive explanation to the TA, you
+        will likely still lose points. 
+\end{itemize}
+
+\paragraph{University-Wide Course Statements:}
+
+\begin{itemize}
+        \item[]\textbf{\underline{Academic Calendar Policy:}} \\
+All students are subject to the registration and refund deadlines as stated in the Academic Calendar: \href{https://registrar.oregonstate.edu/osu-academic-calendar}{https://registrar.oregonstate.edu/osu-academic-calendar}
+
+\vskip.15in
+\item[] \textbf{\underline{Statement Regarding Students with Disabilities:}} \\
+Oregon State University is committed to making learning experiences accessible to all, which includes consideration of the course design, course learning outcomes, and barriers experienced by the disabled student. Disability Access Services (DAS) staff and students work together to determine reasonable accommodations. Students connected with DAS who have questions about their accommodations should reach out to their DAS Adviser. Students who have not yet completed the process for setting up accommodations, please contact DAS at 541-737-4098, visit the \href{https://ds.oregonstate.edu}{DAS website}, or email \href{mailto:disability.services@oregonstate.edu}{disability.services@oregonstate.edu} to explore accommodations for a disability (e.g., mental health diagnoses, chronic health conditions, learning disabilities, physical conditions/injuries, etc.). Students and faculty members are encouraged to collaborate around the implementation of accommodations.
+
+\vskip.15in
+\item[] \textbf{\underline{Student Conduct Expectations:}} \\
+Copying or sharing of homework assignments and computer programs is considered cheating. The full OSU Code of Student Conduct can be found at \href{https://beav.es/codeofconduct}{https://beav.es/codeofconduct}. 
+
+\vskip.15in
+\item[] \textbf{\underline{Student Bill of Rights:}} \\
+OSU has twelve established student rights. They include due process in all university disciplinary processes, an equal opportunity to learn, and grading in accordance with the course syllabus: \href{https://asosu.oregonstate.edu/advocacy/rights}{https://asosu.oregonstate.edu/advocacy/rights}
+
+\vskip.15in
+\item[] \textbf{\underline{Reach Out for Success:}} \\
+University students encounter setbacks from time to time. If you encounter 
+difficulties and need assistance, it’s important to reach out. Consider 
+discussing the situation with an instructor or academic advisor. Learn about 
+resources that assist with wellness and academic success at 
+\href{https://oregonstate.edu/ReachOut}{oregonstate.edu/ReachOut}. If you are 
+in immediate crisis, please call or text the Suicide \& Crisis Lifeline at 988.
+
+\vskip.15in
+\item[] \textbf{\underline{Student Learning Experience Survey:}} \\
+During Fall, Winter, and Spring term the online Student Learning Experience 
+surveys open to students in this course the Wednesday of week 9 and close the 
+Sunday before Finals Week. 
+You will receive notification, instructions, and the link through your ONID 
+email. 
+You may also log into the survey via MyOregonState or directly at \href{https://beav.es/Student-Learning-Survey}{https://beav.es/Student-Learning-Survey}.
+Survey results are extremely important and are used to help improve courses and 
+the learning experience of future students.
+Responses are anonymous (unless a student chooses to “sign” their comments, 
+agreeing to relinquish anonymity of written comments) and are not available to 
+instructors until after your grades have been posted. 
+The results of scaled questions and signed comments go to both the instructor and their unit head/supervisor. Anonymous (unsigned) comments go to the instructor only.
+\end{itemize}
+
+\paragraph{Safety:}
+Emergencies can happen anywhere and at any time, so it’s important that we take
+a minute to prepare for a situation in which our safety could depend on our
+ability to react quickly. Take a moment to learn the different ways to leave
+this building. If there's ever a fire alarm or something like that, you’ll know
+how to get out and you'll be able to help others get out. Next, figure out the
+best place to go in case of severe weather - we'll need to go to a low-level in
+the middle of the building, away from windows. And finally, if there's ever
+someone trying to hurt us, our best option is to run out of the building. If we
+cannot do that safely, we'll want to hide somewhere we can't be seen, and we'll
+have to lock or barricade the door if possible and be as quiet as we can. 
+If we can't run or hide, we'll fight back with whatever we can
+get our hands on. 
+Remember you can sign up for
+emergency text messages at \url{https://emergency.oregonstate.edu/emergency-management/osu-alerts}. This
+\href{https://emergency.oregonstate.edu/emergency-preparedness/emergency-procedures/run-hide-fight-info}{Run Hide Fight Info page}
+discusses the OSU's Run-Hide-Fight strategy.
+
+
+\paragraph{Other Resources:}
+University students typically experience a wide range of stressors during their
+time on campus. Accordingly, campus resources exist to help students manage
+stress levels, mental health, physical health, and emergencies while navigating
+this environment. I hope you will take advantage of these campus resources.
+
+\begin{itemize}
+\item \href{https://recsports.oregonstate.edu/}{Campus Recreational Sports}
+\item \href{https://counseling.oregonstate.edu/}{Counselling and Psychological Services}
+\item \href{https://studenthealth.oregonstate.edu/}{Student Health Services}
+\item \href{https://studentlife.oregonstate.edu/bnc}{The Basic Needs Center}
+\end{itemize}
+
+%%%%%% THE END 
+\end{document}
